@@ -258,13 +258,13 @@ def eliminar_libro(libro_id: int):
 def prestar_libro(libro_id: int):
     libro = buscar_libro_por_id(libro_id)
     
-    if not libro.disponible:
+    if not libro["disponible"]:
         raise HTTPException(
             status_code=400, 
             detail="El libro ya se encuentra prestado"
         )
     
-    libro.disponible = False
+    libro["disponible"] = False
     guardar_libros() 
     return libro
 
@@ -274,13 +274,13 @@ def prestar_libro(libro_id: int):
 def devolver_libro(libro_id: int):
     libro = buscar_libro_por_id(libro_id)
     
-    if libro.disponible:
+    if libro["disponible"]:
         raise HTTPException(
             status_code=400, 
             detail="El libro ya está disponible en la biblioteca"
         )
     
-    libro.disponible = True
+    libro["disponible"] = True
     guardar_libros()    
     return libro
 
