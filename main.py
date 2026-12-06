@@ -11,7 +11,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
  
-app = FastAPI(title="MENSAJE:", "API mi biblioteca");
+app = FastAPI(title="MENSAJE", description="API mi biblioteca");
 
 
 
@@ -110,7 +110,7 @@ cargar_libros()
 
 @app.get("/")
 def inicio():
-    return {"API MI BIBLIOTECA"}
+    return {"mensaje": "API MI BIBLIOTECA"}
 
 # I9 - BUSCAR POR TEXTO
 
