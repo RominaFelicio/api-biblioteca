@@ -41,7 +41,8 @@ class Libro(BaseModel):
     titulo: str
     autor: str
     anio: int
-    disponible: bool
+    disponible: bool = True
+
 
 # PERSISTENCIA JSON
 
@@ -252,7 +253,37 @@ def eliminar_libro(libro_id: int):
 
     logger.info("Libro eliminado: %s", libro_id)
 
+# PRESTAR UN LIBRO
+@app.patch("/libros/{libro_id}/prestar", response_model=Libro)
+def prestar_libro(libro_id: int):
+    libro = buscar_libro_por_id(libro_id)
     
+    if not libro.disponible:
+        raise HTTPException(
+            status_code=400, 
+            detail="El libro ya se encuentra prestado"
+        )
+    
+    libro.disponible = False
+    guardar_libros() 
+    return libro
+
+
+# DEVOLVER UN LIBRO
+@app.patch("/libros/{libro_id}/devolver", response_model=Libro)
+def devolver_libro(libro_id: int):
+    libro = buscar_libro_por_id(libro_id)
+    
+    if libro.disponible:
+        raise HTTPException(
+            status_code=400, 
+            detail="El libro ya está disponible en la biblioteca"
+        )
+    
+    libro.disponible = True
+    guardar_libros()    
+    return libro
+
 
 
 
