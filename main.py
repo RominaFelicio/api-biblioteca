@@ -2,7 +2,7 @@ from pathlib import Path
 import json
 import logging
 
-from opentelemetry.trace import Status
+
 from pydantic import BaseModel, ConfigDict, Field
 from fastapi import FastAPI, HTTPException, Query, status
 
@@ -11,7 +11,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
  
-app = FastAPI(title="API mi biblioteca");
+app = FastAPI(title="MENSAJE:", "API mi biblioteca");
 
 
 
